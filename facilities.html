@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facilities — Mövenpick Kigali</title>
+<meta name="description" content="Heated outdoor pool, padel court, 24/7 fitness centre, kids' club and co-working spaces at Mövenpick Kigali.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Jost:wght@400;500;600&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===================================================================
+   MÖVENPICK KIGALI — Design System
+   Palette: Deep forest green, aged brass gold, cocoa brown, warm ivory
+   — a classic urban-resort palette drawn from Rwanda's hills, the
+   hotel's chocolate-hour tradition, and old hospitality-house brass.
+   Type: Fraunces (display serif) / Jost (tracked utility caps) /
+   Work Sans (body reading)
+   Signature: the "thousand hills" horizon line — a single-stroke gold
+   ridge motif that recurs as a divider through every page.
+=================================================================== */
+
+:root{
+  --ivory:#F7F2E7;
+  --ivory-deep:#EFE7D6;
+  --paper:#FBF8F1;
+  --forest-deep:#132A20;
+  --forest:#1E4335;
+  --forest-soft:#2C5344;
+  --gold:#C7A15C;
+  --gold-light:#E4CE9F;
+  --gold-deep:#9A7938;
+  --cocoa:#3B2618;
+  --cocoa-soft:#5A4230;
+  --white:#FFFFFF;
+
+  --font-display:'Fraunces', 'Georgia', serif;
+  --font-utility:'Jost', sans-serif;
+  --font-body:'Work Sans', sans-serif;
+
+  --max-w:1280px;
+  --edge:clamp(20px, 5vw, 72px);
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--cocoa);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+h1,h2,h3,h4{ font-family:var(--font-display); font-weight:600; margin:0; color:var(--forest-deep); }
+p{ margin:0 0 1em; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+}
+
+/* ---------- utility ---------- */
+.wrap{ max-width:var(--max-w); margin:0 auto; padding:0 var(--edge); }
+.eyebrow{
+  font-family:var(--font-utility);
+  text-transform:uppercase;
+  letter-spacing:.22em;
+  font-size:.72rem;
+  color:var(--gold-deep);
+  font-weight:500;
+  display:inline-flex;
+  align-items:center;
+  gap:.6em;
+}
+.eyebrow::before{
+  content:'';
+  width:26px; height:1px;
+  background:var(--gold-deep);
+  display:inline-block;
+}
+.section{ padding:clamp(56px,8vw,120px) 0; }
+.section-head{ max-width:640px; margin-bottom:clamp(32px,5vw,56px); }
+.section-head h2{ font-size:clamp(2rem,3.4vw,2.9rem); margin-top:.5em; line-height:1.1; }
+.section-head p{ margin-top:1em; color:var(--cocoa-soft); font-size:1.05rem; }
+.center{ text-align:center; margin-left:auto; margin-right:auto; }
+
+/* ---------- ridge divider (signature element) ---------- */
+.ridge{
+  width:100%;
+  height:46px;
+  display:block;
+  color:var(--gold);
+}
+.ridge path{ fill:none; stroke:currentColor; stroke-width:1.4; }
+.ridge.on-dark{ color:var(--gold-light); opacity:.85; }
+.ridge-section{ padding:18px 0; background:var(--ivory); }
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:.65em;
+  font-family:var(--font-utility);
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  font-size:.78rem;
+  font-weight:500;
+  padding:.95em 1.9em;
+  border-radius:2px;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:all .25s ease;
+}
+.btn-gold{ background:var(--gold); color:var(--forest-deep); }
+.btn-gold:hover{ background:var(--gold-light); }
+.btn-line{ border-color:currentColor; color:var(--white); }
+.btn-line:hover{ background:rgba(255,255,255,.12); }
+.btn-line-dark{ border-color:var(--forest); color:var(--forest); }
+.btn-line-dark:hover{ background:var(--forest); color:var(--white); }
+.btn svg{ width:14px; height:14px; transition:transform .25s ease; }
+.btn:hover svg{ transform:translateX(3px); }
+
+/* ---------- header / nav ---------- */
+.site-header{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px var(--edge);
+  transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+}
+.site-header.is-scrolled{
+  background:rgba(19,42,32,.94);
+  backdrop-filter:blur(6px);
+  padding-top:12px; padding-bottom:12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+.brand{ display:flex; align-items:center; gap:12px; color:var(--white); }
+.brand .mono{
+  width:38px; height:38px; border:1px solid var(--gold-light);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-size:1.05rem; color:var(--gold-light);
+  flex-shrink:0;
+}
+.brand .word{ line-height:1.15; }
+.brand .word b{ display:block; font-family:var(--font-display); font-size:1.05rem; letter-spacing:.02em; }
+.brand .word span{ display:block; font-family:var(--font-utility); font-size:.62rem; letter-spacing:.28em; text-transform:uppercase; color:var(--gold-light); }
+
+.nav-links{ display:flex; align-items:center; gap:34px; }
+.nav-links a{
+  color:var(--white); font-family:var(--font-utility);
+  font-size:.78rem; letter-spacing:.1em; text-transform:uppercase;
+  position:relative; padding:4px 0;
+}
+.nav-links a::after{
+  content:''; position:absolute; left:0; bottom:0; height:1px; width:0;
+  background:var(--gold-light); transition:width .3s ease;
+}
+.nav-links a:hover::after, .nav-links a.active::after{ width:100%; }
+.nav-links a.active{ color:var(--gold-light); }
+.nav-cta{ display:flex; align-items:center; gap:22px; }
+.nav-toggle{ display:none; background:none; border:none; cursor:pointer; padding:4px; }
+.nav-toggle span, .nav-toggle::before, .nav-toggle::after{ content:''; display:block; width:24px; height:1px; background:var(--white); margin:6px 0; transition:all .25s ease; }
+
+@media (max-width:960px){
+  .nav-links{
+    position:fixed; inset:0 0 0 auto; width:78%; max-width:340px;
+    background:var(--forest-deep); flex-direction:column; align-items:flex-start;
+    padding:110px 34px 40px; gap:26px; transform:translateX(100%);
+    transition:transform .4s ease; box-shadow:-10px 0 40px rgba(0,0,0,.25);
+  }
+  .nav-links.open{ transform:translateX(0); }
+  .nav-cta .btn-gold{ display:none; }
+  .nav-toggle{ display:block; z-index:110; }
+  body.menu-open{ overflow:hidden; }
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; min-height:92vh; display:flex; align-items:flex-end;
+  background-size:cover; background-position:center;
+  overflow:hidden;
+}
+.hero::before{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(19,42,32,.35) 0%, rgba(19,42,32,.15) 38%, rgba(15,25,19,.86) 100%);
+}
+.hero-inner{ position:relative; z-index:2; width:100%; padding:0 var(--edge) 76px; color:var(--white); }
+.hero-eyebrow{ color:var(--gold-light); }
+.hero-eyebrow::before{ background:var(--gold-light); }
+.hero h1{
+  color:var(--white); font-size:clamp(2.6rem,6vw,5.2rem); line-height:1.02;
+  margin-top:.35em; max-width:16ch; font-weight:500;
+}
+.hero .lede{ margin-top:22px; max-width:46ch; font-size:1.12rem; color:var(--ivory-deep); }
+.hero-actions{ margin-top:36px; display:flex; gap:16px; flex-wrap:wrap; }
+.hero-page{ min-height:56vh; align-items:center; }
+.hero-page .hero-inner{ padding-bottom:0; }
+
+.scroll-cue{
+  position:absolute; right:var(--edge); bottom:34px; z-index:2;
+  color:var(--ivory-deep); font-family:var(--font-utility);
+  font-size:.68rem; letter-spacing:.24em; text-transform:uppercase;
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+.scroll-cue .line{ width:1px; height:34px; background:var(--gold-light); animation:cue 2.2s ease-in-out infinite; }
+@keyframes cue{ 0%{ transform:scaleY(0); transform-origin:top;} 50%{ transform:scaleY(1); transform-origin:top;} 51%{ transform-origin:bottom;} 100%{ transform:scaleY(0); transform-origin:bottom;} }
+
+/* ---------- cards ---------- */
+.grid{ display:grid; gap:28px; }
+.grid-2{ grid-template-columns:repeat(2,1fr); }
+.grid-3{ grid-template-columns:repeat(3,1fr); }
+.grid-4{ grid-template-columns:repeat(4,1fr); }
+@media (max-width:900px){ .grid-3,.grid-4{ grid-template-columns:repeat(2,1fr);} }
+@media (max-width:640px){ .grid-2,.grid-3,.grid-4{ grid-template-columns:1fr;} }
+
+.card{
+  background:var(--white); border:1px solid #E9E0CC;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.card .media{ aspect-ratio:4/3; overflow:hidden; position:relative; }
+.card .media img{ width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+.card:hover .media img{ transform:scale(1.06); }
+.card .body{ padding:26px 26px 28px; display:flex; flex-direction:column; gap:10px; flex:1; }
+.card .body h3{ font-size:1.3rem; }
+.card .meta{ font-family:var(--font-utility); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-deep); }
+.card .body p{ color:var(--cocoa-soft); font-size:.95rem; margin-bottom:0; flex:1; }
+.card .foot{ display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:14px; border-top:1px solid #EEE6D4; font-family:var(--font-utility); font-size:.78rem; letter-spacing:.06em; }
+
+/* ---------- split / feature rows ---------- */
+.split{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,6vw,90px); align-items:center; }
+.split.reverse .split-media{ order:2; }
+@media (max-width:860px){ .split{ grid-template-columns:1fr; } .split.reverse .split-media{ order:0; } }
+.split-media{ position:relative; }
+.split-media img{ width:100%; aspect-ratio:5/6; object-fit:cover; }
+.split-media .frame{
+  position:absolute; inset:16px -16px -16px 16px; border:1px solid var(--gold);
+  z-index:-1;
+}
+.split-text .eyebrow{ margin-bottom:16px; }
+.split-text h2{ font-size:clamp(1.9rem,3vw,2.6rem); margin-bottom:18px; line-height:1.15; }
+.split-text p{ color:var(--cocoa-soft); }
+.check-list{ list-style:none; margin:22px 0 0; padding:0; display:grid; gap:12px; }
+.check-list li{ display:flex; gap:12px; font-size:.96rem; color:var(--cocoa-soft); }
+.check-list li svg{ width:16px; height:16px; flex-shrink:0; margin-top:4px; color:var(--gold-deep); }
+
+/* ---------- dark band ---------- */
+.band-dark{ background:var(--forest-deep); color:var(--ivory); }
+.band-dark h2,.band-dark h3{ color:var(--white); }
+.band-dark .eyebrow{ color:var(--gold-light); }
+.band-dark .eyebrow::before{ background:var(--gold-light); }
+.band-dark p{ color:var(--ivory-deep); }
+
+/* ---------- stats ---------- */
+.stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center; }
+@media (max-width:760px){ .stats{ grid-template-columns:repeat(2,1fr); } }
+.stat b{ display:block; font-family:var(--font-display); font-size:clamp(2.2rem,4vw,3.2rem); color:var(--gold-light); font-weight:500; }
+.stat span{ font-family:var(--font-utility); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ivory-deep); }
+
+/* ---------- quote ---------- */
+.quote-block{ max-width:760px; }
+.quote-block q{ font-family:var(--font-display); font-style:italic; font-size:clamp(1.3rem,2.4vw,1.9rem); line-height:1.5; color:var(--forest-deep); quotes:none; }
+.quote-block cite{ display:block; margin-top:18px; font-style:normal; font-family:var(--font-utility); font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-deep); }
+
+/* ---------- table ---------- */
+.spec-table{ width:100%; border-collapse:collapse; }
+.spec-table th,.spec-table td{ text-align:left; padding:14px 16px; border-bottom:1px solid #E7DEC9; font-size:.94rem; }
+.spec-table th{ font-family:var(--font-utility); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-deep); font-weight:500; }
+.spec-table tr:last-child td{ border-bottom:none; }
+
+/* ---------- amenity chips ---------- */
+.chip-grid{ display:flex; flex-wrap:wrap; gap:12px; }
+.chip{
+  display:flex; align-items:center; gap:10px;
+  border:1px solid #E1D6BA; padding:10px 18px; font-size:.85rem;
+  font-family:var(--font-utility); letter-spacing:.03em; color:var(--forest-deep);
+  background:var(--white);
+}
+.chip svg{ width:15px; height:15px; color:var(--gold-deep); }
+
+/* ---------- forms ---------- */
+.form-panel{ background:var(--white); border:1px solid #E9E0CC; padding:clamp(26px,4vw,44px); }
+.form-row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+@media (max-width:600px){ .form-row{ grid-template-columns:1fr; } }
+.field{ display:flex; flex-direction:column; gap:8px; margin-bottom:18px; }
+.field label{ font-family:var(--font-utility); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--cocoa-soft); }
+.field input, .field select, .field textarea{
+  border:1px solid #DBD0B4; background:var(--paper); padding:13px 14px;
+  font-family:var(--font-body); font-size:.95rem; color:var(--cocoa); border-radius:1px;
+}
+.field input:focus, .field select:focus, .field textarea:focus{ outline:2px solid var(--gold); outline-offset:1px; border-color:var(--gold); }
+.field textarea{ resize:vertical; min-height:110px; }
+
+/* ---------- footer ---------- */
+.site-footer{ background:var(--forest-deep); color:var(--ivory-deep); }
+.footer-top{ padding:clamp(50px,7vw,88px) 0 40px; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; }
+@media (max-width:860px){ .footer-top{ grid-template-columns:1fr 1fr; } }
+@media (max-width:520px){ .footer-top{ grid-template-columns:1fr; } }
+.footer-top h4{ color:var(--gold-light); font-family:var(--font-utility); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; margin-bottom:18px; font-weight:500; }
+.footer-top ul{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.footer-top a{ font-size:.9rem; color:var(--ivory-deep); }
+.footer-top a:hover{ color:var(--gold-light); }
+.footer-brand .brand{ margin-bottom:16px; }
+.footer-brand p{ font-size:.9rem; max-width:32ch; color:var(--ivory-deep); }
+.social-row{ display:flex; gap:14px; margin-top:20px; }
+.social-row a{ width:34px; height:34px; border:1px solid var(--gold-deep); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.social-row svg{ width:14px; height:14px; color:var(--gold-light); }
+.footer-bottom{
+  border-top:1px solid rgba(228,206,159,.16); padding:22px 0;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  font-family:var(--font-utility); font-size:.72rem; letter-spacing:.05em; color:var(--ivory-deep); opacity:.75;
+}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{ opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; }
+.reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+/* ---------- page hero image bank ---------- */
+.page-hero{
+  background-size:cover; background-position:center;
+}
+
+/* ---------- breadcrumb strip ---------- */
+.subnav{
+  background:var(--ivory); border-bottom:1px solid #E7DEC9;
+  position:sticky; top:0; z-index:40;
+}
+.subnav .wrap{ display:flex; gap:28px; overflow-x:auto; padding-top:14px; padding-bottom:14px; }
+.subnav a{ font-family:var(--font-utility); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--cocoa-soft); white-space:nowrap; }
+.subnav a:hover{ color:var(--gold-deep); }
+
+/* ---------- gallery ---------- */
+.filter-row{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px; }
+.filter-btn{
+  font-family:var(--font-utility); text-transform:uppercase; letter-spacing:.1em;
+  font-size:.72rem; padding:.8em 1.5em; border:1px solid #DBD0B4; background:var(--white);
+  color:var(--cocoa-soft); cursor:pointer; transition:all .25s ease;
+}
+.filter-btn:hover{ border-color:var(--gold); color:var(--forest-deep); }
+.filter-btn.active{ background:var(--forest-deep); border-color:var(--forest-deep); color:var(--white); }
+
+.gallery-grid{
+  columns:3; column-gap:18px;
+}
+@media (max-width:900px){ .gallery-grid{ columns:2; } }
+@media (max-width:560px){ .gallery-grid{ columns:1; } }
+.gallery-item{
+  break-inside:avoid; margin-bottom:18px; position:relative; overflow:hidden;
+  cursor:pointer; border:1px solid #E9E0CC; background:var(--white);
+}
+.gallery-item img{ width:100%; display:block; transition:transform .5s ease; }
+.gallery-item:hover img{ transform:scale(1.05); }
+.gallery-item .tag{
+  position:absolute; left:12px; bottom:12px; z-index:2;
+  background:rgba(19,42,32,.82); color:var(--gold-light);
+  font-family:var(--font-utility); font-size:.65rem; letter-spacing:.12em; text-transform:uppercase;
+  padding:.5em 1em;
+}
+.gallery-item::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(19,42,32,0) 55%, rgba(19,42,32,.55) 100%);
+  opacity:0; transition:opacity .3s ease;
+}
+.gallery-item:hover::after{ opacity:1; }
+
+.lightbox{
+  position:fixed; inset:0; z-index:200; background:rgba(15,25,19,.94);
+  display:none; align-items:center; justify-content:center; padding:5vw;
+}
+.lightbox.open{ display:flex; }
+.lightbox img{ max-width:100%; max-height:84vh; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+.lightbox-caption{
+  position:absolute; bottom:26px; left:0; right:0; text-align:center;
+  font-family:var(--font-utility); letter-spacing:.1em; text-transform:uppercase;
+  font-size:.72rem; color:var(--gold-light);
+}
+.lightbox-close, .lightbox-prev, .lightbox-next{
+  position:absolute; background:none; border:1px solid var(--gold-light); color:var(--gold-light);
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  width:44px; height:44px; border-radius:50%; transition:background .25s ease;
+}
+.lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover{ background:rgba(228,206,159,.15); }
+.lightbox-close{ top:24px; right:24px; }
+.lightbox-prev{ left:24px; top:50%; transform:translateY(-50%); }
+.lightbox-next{ right:24px; top:50%; transform:translateY(-50%); }
+.lightbox-close svg, .lightbox-prev svg, .lightbox-next svg{ width:18px; height:18px; }
+@media (max-width:640px){
+  .lightbox-prev{ left:10px; } .lightbox-next{ right:10px; } .lightbox-close{ top:12px; right:12px; }
+}
+
+/* ---------- misc ---------- */
+.tag-gold{ color:var(--gold-deep); font-family:var(--font-utility); letter-spacing:.1em; text-transform:uppercase; font-size:.72rem; }
+.two-col-text{ columns:2; column-gap:40px; }
+@media (max-width:700px){ .two-col-text{ columns:1; } }
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="mono">M</span>
+    <span class="word"><b>Mövenpick</b><span>Kigali</span></span>
+  </a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="rooms.html">Rooms &amp; Suites</a>
+    <a href="dining.html">Dining</a>
+    <a href="facilities.html" class="active">Facilities</a>
+    <a href="meetings.html">Meetings &amp; Events</a>
+    <a href="gallery.html">Our Gallery</a>
+    <a href="location.html">Location</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-cta">
+    <button class="nav-toggle" aria-label="Toggle menu"><span></span></button>
+  </div>
+</header>
+
+<section class="hero hero-page" style="background-image:url('https://www.ahstatic.com/photos/c0m5_ho_02_p_1024x768.jpg');">
+  <div class="hero-inner">
+    <span class="eyebrow hero-eyebrow">Facilities</span>
+    <h1 style="font-size:clamp(2.4rem,5vw,4rem);">Built for the whole day.</h1>
+    <p class="lede">A heated pool, a padel court, a 24-hour gym, and a kids' club that means it — Mövenpick Kigali is designed so no part of your stay feels like an afterthought.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="split-text reveal">
+      <span class="eyebrow">Poolside</span>
+      <h2>Heated Outdoor Pool</h2>
+      <p>Surrounded by lush gardens, the temperature-controlled pool comes with sun loungers, parasols, and a dedicated children's section. The Flamingo Cabana bar keeps drinks and light bites close at hand, all within a calm, resort-style setting in the middle of the city.</p>
+      <ul class="check-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg> Heated, garden-surrounded pool</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg> Sun loungers, parasols &amp; children's section</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg> Poolside drinks &amp; snacks at Flamingo Cabana</li>
+      </ul>
+    </div>
+    <div class="split-media reveal">
+      <div class="frame"></div>
+      <img src="https://www.ahstatic.com/photos/c0m5_ho_02_p_1024x768.jpg" alt="Heated outdoor pool at Mövenpick Kigali" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="section band-dark">
+  <div class="wrap split reverse">
+    <div class="split-media reveal">
+      <div class="frame" style="border-color:var(--gold-light);"></div>
+      <img src="https://www.ahstatic.com/photos/c0m5_ho_03_p_1024x768.jpg" alt="Fitness centre and padel court area" loading="lazy">
+    </div>
+    <div class="split-text reveal">
+      <span class="eyebrow">Move</span>
+      <h2>Fitness Centre &amp; Padel Court</h2>
+      <p>The fitness centre runs 24 hours a day, fitted with TechnoGym cardio and strength equipment, free weights, and a stretching zone — with towels, water, and changing rooms on hand, and personal training available on request. Just outside, the hotel's padel court is open to guests looking for something more social.</p>
+      <ul class="check-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg> Open 24/7</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg> TechnoGym cardio &amp; strength equipment</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg> On-site padel court</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">For Every Guest</span>
+      <h2>More ways to spend the day</h2>
+    </div>
+    <div class="grid grid-3 reveal">
+      <div class="card">
+        <div class="body">
+          <span class="meta">Family</span>
+          <h3>Kids' Club</h3>
+          <p>A dedicated kids' club and children's pool section, built to give young guests a space to play, learn, and explore.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="body">
+          <span class="meta">Business</span>
+          <h3>Co-Working Zones</h3>
+          <p>Dedicated co-working areas with high-speed Wi-Fi throughout the hotel, for a change of scenery from the room.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="body">
+          <span class="meta">Comfort</span>
+          <h3>24-Hour Support</h3>
+          <p>Round-the-clock reception and business support, shuttle and airport transfer options, and wheelchair-accessible facilities throughout.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ridge-section">
+  <svg class="ridge wrap" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,45 C60,20 120,50 180,35 C240,20 300,45 360,30 C420,15 480,42 540,28 C600,14 660,40 720,25 C780,12 840,38 900,24 C960,12 1020,36 1080,22 C1120,14 1160,28 1200,20"/>
+  </svg>
+</div>
+
+<section class="section" style="background:var(--ivory);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Property-Wide</span>
+      <h2>Every stay includes</h2>
+    </div>
+    <div class="chip-grid reveal">
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M3 6h18M3 18h18"/></svg> Onsite parking</div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/></svg> Shuttle &amp; airport transfer</div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12a8 8 0 0116 0"/></svg> Wheelchair accessible</div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"/></svg> Air-conditioned rooms &amp; public areas</div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M2 12h20"/></svg> 100% non-smoking property</div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z"/></svg> High-speed Wi-Fi throughout</div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="mono">M</span>
+        <span class="word"><b>Mövenpick</b><span>Kigali</span></span>
+      </a>
+      <p>A five-star urban resort in Kacyiru, Kigali — modern comfort shaped by Rwandan warmth.</p>
+      <div class="social-row">
+        <a href="https://www.instagram.com/movenpickkigali/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-2a5 5 0 00-5 5v2H6v4h2v7h4v-7h3l1-4h-4V8a1 1 0 011-1h3z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="rooms.html">Rooms &amp; Suites</a></li>
+        <li><a href="dining.html">Dining &amp; Bars</a></li>
+        <li><a href="facilities.html">Facilities</a></li>
+        <li><a href="meetings.html">Meetings &amp; Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Hotel</h4>
+      <ul>
+        <li><a href="gallery.html">Our Gallery</a><a href="location.html">Location</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+250788136000">+250 788 136 000</a></li>
+        <li><a href="mailto:reservation.kigali@movenpick.com">reservation.kigali@movenpick.com</a></li>
+        <li><span>KG 7 Ave, Boulevard de l'Umuganda, Kacyiru, Kigali</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Mövenpick Kigali. Part of Mövenpick Hotels &amp; Resorts, member of Accor.</span>
+    <span>Kacyiru, Kigali, Rwanda</span>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var header = document.querySelector('.site-header');
+  var toggle = document.querySelector('.nav-toggle');
+  var links = document.querySelector('.nav-links');
+  var body = document.body;
+
+  function onScroll() {
+    if (window.scrollY > 40) {
+      header.classList.add('is-scrolled');
+    } else {
+      header.classList.remove('is-scrolled');
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (toggle && links) {
+    toggle.addEventListener('click', function () {
+      links.classList.toggle('open');
+      body.classList.toggle('menu-open');
+    });
+    links.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        links.classList.remove('open');
+        body.classList.remove('menu-open');
+      });
+    });
+  }
+
+  // scroll reveal
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  // Chocolate Hour countdown (daily 4:00–5:00 PM local presentation, purely decorative)
+  var chocoEl = document.querySelector('[data-chocolate-status]');
+  if (chocoEl) {
+    var now = new Date();
+    var h = now.getHours();
+    if (h >= 16 && h < 17) {
+      chocoEl.textContent = 'Happening now in The Loaf Lab — until 5:00 PM';
+    } else if (h < 16) {
+      chocoEl.textContent = 'Today at 4:00 PM in The Loaf Lab';
+    } else {
+      chocoEl.textContent = 'Tomorrow at 4:00 PM in The Loaf Lab';
+    }
+  }
+});
+
+</script>
+</body>
+</html>
